@@ -1,5 +1,8 @@
 .\objects\main.o: ..\APP\main.c
 .\objects\main.o: ..\BSP\board.h
+.\objects\main.o: ..\APP\stm32f4xx_conf.h
+.\objects\main.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\main.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_adc.h
 .\objects\main.o: ..\CMSIS\stm32f4xx.h
 .\objects\main.o: ..\CMSIS\core_cm4.h
 .\objects\main.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -8,9 +11,6 @@
 .\objects\main.o: ..\CMSIS\core_cmSimd.h
 .\objects\main.o: ..\CMSIS\system_stm32f4xx.h
 .\objects\main.o: ..\APP\stm32f4xx_conf.h
-.\objects\main.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdbool.h
-.\objects\main.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_adc.h
-.\objects\main.o: ..\CMSIS\stm32f4xx.h
 .\objects\main.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_crc.h
 .\objects\main.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_dbgmcu.h
 .\objects\main.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_dma.h
@@ -40,3 +40,4 @@
 .\objects\main.o: ..\BSP\usart.h
 .\objects\main.o: ..\DRIVERS\fifo.h
 .\objects\main.o: ..\BSP\Emm_V5.h
+.\objects\main.o: ..\BSP\42motor.h

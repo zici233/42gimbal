@@ -35,8 +35,8 @@ void nvic_init(void)
 	*/
 void clock_init(void)
 {
-	// ʹ��GPIOA��GPIOB����ʱ��
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA | RCC_AHB1Periph_GPIOB, ENABLE);
+	// 使能 GPIOA、GPIOB、GPIOD 端口时钟
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA | RCC_AHB1Periph_GPIOB | RCC_AHB1Periph_GPIOD, ENABLE);
 
 	// ʹ��USART1��USART2����ʱ��
 	RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1, ENABLE);
@@ -51,20 +51,21 @@ void clock_init(void)
 void usart_init(void)
 {
 /**********************************************************
-***	��ʼ��USART1����
+***	初始化 USART1 引脚
 **********************************************************/
-	// PA9 - USART1_TX��PA10 - USART1_RX
+	// PD8  - USART1_TX
+	// PD9  - USART1_RX
 	GPIO_InitTypeDef  GPIO_InitStructure;
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_9 | GPIO_Pin_10;
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_8 | GPIO_Pin_9;
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
-	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;					/* ����������� */
+	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;
 	GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
-	GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;					//����
-	GPIO_Init(GPIOA, &GPIO_InitStructure);
+	GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;
+	GPIO_Init(GPIOD, &GPIO_InitStructure);
 
-	// ��PA9��PA10����ΪUSART1
-	GPIO_PinAFConfig(GPIOA, GPIO_PinSource9 , GPIO_AF_USART1);
-	GPIO_PinAFConfig(GPIOA, GPIO_PinSource10, GPIO_AF_USART1);
+	// 将 PD8、PD9 复用为 USART1
+	GPIO_PinAFConfig(GPIOD, GPIO_PinSource8, GPIO_AF_USART1);
+	GPIO_PinAFConfig(GPIOD, GPIO_PinSource9, GPIO_AF_USART1);
 
 /**********************************************************
 ***	��ʼ��USART1

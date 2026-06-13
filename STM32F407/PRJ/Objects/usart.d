@@ -1,6 +1,9 @@
 .\objects\usart.o: ..\BSP\usart.c
 .\objects\usart.o: ..\BSP\usart.h
 .\objects\usart.o: ..\BSP\board.h
+.\objects\usart.o: ..\APP\stm32f4xx_conf.h
+.\objects\usart.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\usart.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_adc.h
 .\objects\usart.o: ..\CMSIS\stm32f4xx.h
 .\objects\usart.o: ..\CMSIS\core_cm4.h
 .\objects\usart.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -9,9 +12,6 @@
 .\objects\usart.o: ..\CMSIS\core_cmSimd.h
 .\objects\usart.o: ..\CMSIS\system_stm32f4xx.h
 .\objects\usart.o: ..\APP\stm32f4xx_conf.h
-.\objects\usart.o: E:\Keil5\ARM\ARMCC\Bin\..\include\stdbool.h
-.\objects\usart.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_adc.h
-.\objects\usart.o: ..\CMSIS\stm32f4xx.h
 .\objects\usart.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_crc.h
 .\objects\usart.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_dbgmcu.h
 .\objects\usart.o: ..\LIB\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_dma.h
